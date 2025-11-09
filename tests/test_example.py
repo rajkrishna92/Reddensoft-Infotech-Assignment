@@ -80,7 +80,7 @@ class TestAgentNodes:
         router = RouterNode()
         
         state = AgentState(
-            question="What is the total revenue?",
+            question="What products are mentioned?",
             query_type=None,
             retrieved_documents=None,
             context=None,
