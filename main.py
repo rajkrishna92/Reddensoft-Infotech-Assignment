@@ -10,7 +10,17 @@ from typing import Optional
 from src.utils.document_loader import FinancialDocumentLoader
 from src.rag.indexing import RAGIndexer, RAGRetriever
 from src.agent.graph import FinancialDocumentAgent
+from langchain_openai import ChatOpenAI
+from config import OPENAI_API_KEY, AGENT_CONFIG
 
+# Initialize LLM if API key is available
+# ChatOpenAI automatically reads OPENAI_API_KEY from environment
+llm = None
+if OPENAI_API_KEY:
+    llm = ChatOpenAI(
+        model=AGENT_CONFIG.get("llm_model", "gpt-3.5-turbo"),
+        temperature=AGENT_CONFIG.get("temperature", 0.0)
+    )
 
 class FinancialAnalyzer:
     """
@@ -70,7 +80,7 @@ class FinancialAnalyzer:
         
         # Initialize agent
         print("\n🤖 Initializing LangGraph Agent...")
-        self.agent = FinancialDocumentAgent(retriever=retriever, llm=None)
+        self.agent = FinancialDocumentAgent(retriever=retriever, llm=llm)
         
         print("\n" + "=" * 80)
         print("Setup Complete - Ready to Process Queries")
