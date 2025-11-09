@@ -12,11 +12,12 @@ sentence-transformers>=2.3.0
 pypdf==3.17.4
 openpyxl==3.1.2
 pandas==2.1.4
-python-dotenv==1.0.0
+python-dotenv==1.2.1
 
 # Utilities
 numpy>=1.26.0
 tiktoken==0.5.2
+dotenv==1.0.0
 
 # Testing (optional)
 pytest==7.4.3
