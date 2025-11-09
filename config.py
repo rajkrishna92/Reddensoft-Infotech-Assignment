@@ -3,6 +3,9 @@ Configuration file for the Financial Document Analyzer
 """
 import os
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Base paths
 BASE_DIR = Path(__file__).parent
@@ -33,14 +36,13 @@ RAG_CONFIG = {
 
 # Agent Configuration
 AGENT_CONFIG = {
-    "use_llm": False,  # Set to True to use OpenAI LLM (requires API key)
-    "llm_model": "gpt-3.5-turbo",
+    "use_llm": True,  # Set to True to use OpenAI LLM (requires API key)
+    "llm_model": "gpt-4o",
     "temperature": 0.0,
 }
 
-# LLM API Keys (optional)
+# LLM API Keys
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
-
 
 def get_embedding_model_info():
     """Get information about the chosen embedding model."""
