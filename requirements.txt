@@ -1,0 +1,23 @@
+# Core Dependencies
+langchain==0.1.0
+langchain-openai==0.0.2
+langgraph==0.0.20
+langchain-community==0.0.10
+
+# Vector Store & Embeddings
+faiss-cpu==1.7.4
+sentence-transformers==2.2.2
+
+# Document Processing
+pypdf==3.17.4
+openpyxl==3.1.2
+pandas==2.1.4
+python-dotenv==1.0.0
+
+# Utilities
+numpy==1.24.3
+tiktoken==0.5.2
+
+# Testing (optional)
+pytest==7.4.3
+
